@@ -29,6 +29,18 @@ Copy-Item .env.example .env   # then edit .env
 .\.venv\Scripts\weftspace.exe example_scan
 ```
 
+### ffmpeg (vendored, no machine install needed)
+
+Audio extraction/transcoding needs ffmpeg. Fetch a static `ffmpeg` + `ffprobe`
+into `vendor/ffmpeg/bin/` (gitignored) once — independent of any system install:
+
+```powershell
+.\.venv\Scripts\weftspace.exe setup_ffmpeg          # add --force to re-download
+```
+
+Code resolves binaries via `weftspace.ffmpeg` (vendored first, then PATH).
+`weftspace.ffmpeg.ffmpeg_location()` returns the directory to hand to yt-dlp.
+
 ## Development
 
 ```powershell

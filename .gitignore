@@ -31,6 +31,9 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
+# Vendored binaries (fetched via `weftspace setup_ffmpeg`, not committed)
+/vendor/
+
 # Audio working data (real media should not be committed)
 /data/
 /cache/

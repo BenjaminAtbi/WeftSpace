@@ -11,7 +11,9 @@ requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Benjamin Atbi", email = "benjaminatbi@gmail.com" }]
 keywords = ["audio", "music", "playlist", "synchronization", "transcoding"]
-dependencies = []
+dependencies = [
+    "yt-dlp>=2025.1.1",
+]
 
 [project.optional-dependencies]
 dev = [

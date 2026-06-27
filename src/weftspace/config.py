@@ -1,8 +1,7 @@
 """Runtime configuration.
 
 Config is intentionally dependency-free and derived from environment variables so
-that each stateless task can be run identically by hand or by a scheduler. A local
-``.env`` file (gitignored) is loaded if present; real environment variables win.
+that each stateless task can be run identically by hand or by a scheduler. 
 """
 
 from __future__ import annotations
@@ -17,8 +16,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 def _load_dotenv(path: Path) -> None:
     """Minimal .env loader: KEY=VALUE lines, no external dependency.
-
-    Existing environment variables take precedence over .env values.
     """
     if not path.exists():
         return

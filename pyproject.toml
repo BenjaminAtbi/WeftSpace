@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weftspace"
+version = "0.1.0"
+description = "Audio file management, processing, and cross-device/service playlist synchronization."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Benjamin Atbi", email = "benjaminatbi@gmail.com" }]
+keywords = ["audio", "music", "playlist", "synchronization", "transcoding"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+weftspace = "weftspace.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weftspace"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
